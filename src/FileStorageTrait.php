@@ -72,8 +72,10 @@ trait FileStorageTrait
                     );
                 }
 
+                // @codeCoverageIgnoreStart
                 // @infection-ignore-all
                 return true;
+                // @codeCoverageIgnoreEnd
             });
             mkdir($directory, permissions: 0775, recursive: true);
             restore_error_handler();
