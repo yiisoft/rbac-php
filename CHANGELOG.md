@@ -3,6 +3,7 @@
 ## 2.1.1 under development
 
 - Chg #129: Replace Psalm with PHPStan (@vjik)
+- Enh #129: Make the error handler used when creating a storage directory return `bool` (@vjik)
 
 ## 2.1.0 May 14, 2026
 
