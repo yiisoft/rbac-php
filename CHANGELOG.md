@@ -1,10 +1,10 @@
 # Yii RBAC PHP File Storage Change Log
 
-## 2.1.1 under development
+## 2.1.1 December 16, 2026
 
 - Chg #129: Replace Psalm with PHPStan (@vjik)
-- Enh #130: Add PHP 8.6 support (@vjik)
 - Enh #129: Make the error handler used when creating a storage directory return `bool` (@vjik)
+- Enh #130: Add PHP 8.6 support (@vjik)
 
 ## 2.1.0 May 14, 2026
 
