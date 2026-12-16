@@ -13,7 +13,7 @@ use Yiisoft\Rbac\SimpleAssignmentsStorage;
  * It is suitable for authorization data that is not too big (for example, the authorization data for a personal blog
  * system).
  *
- * @psalm-import-type RawAssignment from SimpleAssignmentsStorage
+ * @phpstan-import-type RawAssignment from SimpleAssignmentsStorage
  */
 final class AssignmentsStorage extends SimpleAssignmentsStorage implements FileStorageInterface
 {
@@ -69,7 +69,7 @@ final class AssignmentsStorage extends SimpleAssignmentsStorage implements FileS
     {
         parent::clear();
 
-        /** @psalm-var list<RawAssignment> $assignments */
+        /** @var list<RawAssignment> $assignments */
         $assignments = $this->loadFromFile($this->filePath);
         if (empty($assignments)) {
             return;
@@ -77,10 +77,10 @@ final class AssignmentsStorage extends SimpleAssignmentsStorage implements FileS
 
         $fileUpdatedAt = $this->getFileUpdatedAt();
         foreach ($assignments as $assignment) {
-            /** @psalm-suppress InvalidPropertyAssignmentValue */
             $this->assignments[$assignment['user_id']][$assignment['item_name']] = new Assignment(
                 userId: $assignment['user_id'],
                 itemName: $assignment['item_name'],
+                // @phpstan-ignore nullCoalesce.offset (created_at is optional in the assignment file)
                 createdAt: $assignment['created_at'] ?? $fileUpdatedAt,
             );
         }
