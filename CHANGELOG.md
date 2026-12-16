@@ -1,5 +1,9 @@
 # Yii RBAC PHP File Storage Change Log
 
+## 2.1.2 under development
+
+- no changes in this release.
+
 ## 2.1.1 December 16, 2026
 
 - Chg #129: Replace Psalm with PHPStan (@vjik)
