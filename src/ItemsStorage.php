@@ -15,16 +15,17 @@ use Yiisoft\Rbac\SimpleItemsStorage;
  * It is suitable for authorization data that is not too big (for example, the authorization data for a personal blog
  * system).
  *
- * @psalm-import-type RawItem from SimpleItemsStorage
+ * @phpstan-import-type RawItem from SimpleItemsStorage
  */
 final class ItemsStorage extends SimpleItemsStorage implements FileStorageInterface
 {
     use FileStorageTrait;
 
     /**
-     * @param string $directory Base directory to prepend to `$fileName`.
-     * @param string $fileName The name of the PHP file that contains the authorization items. Make sure this file is
+     * @param string $filePath The path of the PHP file that contains the authorization items. Make sure this file is
      * writable by the Web server process if the authorization needs to be changed online.
+     * @param callable|null $getFileUpdatedAt A callable that returns the UNIX timestamp of the file last modification.
+     * Defaults to `filemtime()`.
      */
     public function __construct(string $filePath, ?callable $getFileUpdatedAt = null)
     {
@@ -82,7 +83,7 @@ final class ItemsStorage extends SimpleItemsStorage implements FileStorageInterf
     {
         parent::clear();
 
-        /** @psalm-var array<string, RawItem> $items */
+        /** @var array<string, RawItem> $items */
         $items = $this->loadFromFile($this->filePath);
         if (empty($items)) {
             return;
@@ -128,9 +129,9 @@ final class ItemsStorage extends SimpleItemsStorage implements FileStorageInterf
     }
 
     /**
-     * @psalm-param Item::TYPE_* $type
+     * @param Item::TYPE_* $type
      *
-     * @psalm-return ($type is Item::TYPE_PERMISSION ? Permission : Role)
+     * @return ($type is Item::TYPE_PERMISSION ? Permission : Role)
      */
     private function getInstanceByTypeAndName(string $type, string $name): Permission|Role
     {
@@ -138,7 +139,7 @@ final class ItemsStorage extends SimpleItemsStorage implements FileStorageInterf
     }
 
     /**
-     * @psalm-param RawItem $attributes
+     * @param RawItem $attributes
      */
     private function getInstanceFromAttributes(array $attributes): Permission|Role
     {

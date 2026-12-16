@@ -36,21 +36,16 @@ trait FileStorageTrait
     /**
      * Loads the authorization data from a PHP script file.
      *
-     * @param string $file The file path.
+     * @param string $filePath The file path.
      *
-     * @return array The authorization data.
-     * @psalm-suppress MixedInferredReturnType
-     * @link https://github.com/yiisoft/rbac-php/issues/72
+     * @return mixed[] The authorization data.
      *
      * @see saveToFile()
      */
     private function loadFromFile(string $filePath): array
     {
         if (is_file($filePath)) {
-            /**
-             * @psalm-suppress MixedReturnStatement
-             * @link https://github.com/yiisoft/rbac-php/issues/72
-             */
+            // @phpstan-ignore return.type (https://github.com/yiisoft/rbac-php/issues/72)
             return require $filePath;
         }
 
@@ -60,8 +55,7 @@ trait FileStorageTrait
     /**
      * Saves the authorization data to a PHP script file.
      *
-     * @param array $data The authorization data.
-     * @param string $filePath The file path.
+     * @param mixed[] $data The authorization data.
      *
      * @see loadFromFile()
      */
@@ -70,13 +64,18 @@ trait FileStorageTrait
         $directory = dirname($this->filePath);
 
         if (!is_dir($directory)) {
-            set_error_handler(static function (int $errorNumber, string $errorString) use ($directory): void {
+            set_error_handler(static function (int $errorNumber, string $errorString) use ($directory): bool {
                 if (!is_dir($directory)) {
                     throw new RuntimeException(
                         sprintf('Failed to create directory "%s". ', $directory) . $errorString,
                         $errorNumber,
                     );
                 }
+
+                // @codeCoverageIgnoreStart
+                // @infection-ignore-all
+                return true;
+                // @codeCoverageIgnoreEnd
             });
             mkdir($directory, permissions: 0775, recursive: true);
             restore_error_handler();
